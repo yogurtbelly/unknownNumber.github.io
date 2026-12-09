@@ -139,6 +139,11 @@ if (form) {
       document.getElementById('receipt-time').textContent = getTimestamp();
       document.getElementById('receipt-sender').textContent = `${name} <${email}>`;
 
+      const mailto = document.getElementById('receipt-mailto');
+      if (mailto) {
+        mailto.href = 'mailto:contact@unknownnumber.game?subject=' + encodeURIComponent('[' + topic + '] Unknown Number') + '&body=' + encodeURIComponent(body + '\n\n-- ' + name + ' <' + email + '>');
+      }
+
       // Hide form, show receipt
       form.hidden = true;
       receipt.hidden = false;

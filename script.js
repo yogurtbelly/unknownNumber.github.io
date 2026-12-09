@@ -149,6 +149,7 @@ document.addEventListener('click', (e) => {
   const about = document.getElementById('about');
   if (!about) return;
 
+  const hero = document.getElementById('top');
   const stage = about.querySelector('.about-stage');
   const timeline = document.getElementById('timeline');
   const timelineStage = timeline ? timeline.querySelector('.timeline-stage') : null;
@@ -315,6 +316,18 @@ document.addEventListener('click', (e) => {
     }
 
     // ==========================================
+    // PARALLAX EFFECT FOR HERO
+    // ==========================================
+
+    if (hero) {
+      const heroH = hero.offsetHeight || innerHeight;
+      const clampedY = clamp(y, 0, heroH);
+      const ratio = clampedY / Math.max(1, heroH);
+      hero.style.setProperty('--hero-scroll', clampedY.toFixed(1) + 'px');
+      hero.style.setProperty('--hero-ratio', ratio.toFixed(4));
+    }
+
+    // ==========================================
     // PARALLAX EFFECT FOR FOOTER
     // (Timeline and Badges now live inside desktop windows)
     // ==========================================
@@ -346,6 +359,56 @@ document.addEventListener('click', (e) => {
     }
 
   });
+
+
+  // ==========================================
+  // HERO POINTER PARALLAX
+  // ==========================================
+
+  if (hero) {
+    let targetMx = 0;
+    let targetMy = 0;
+    let curMx = 0;
+    let curMy = 0;
+    let pointerRaf = 0;
+
+    function tickPointer() {
+      curMx += (targetMx - curMx) * 0.12;
+      curMy += (targetMy - curMy) * 0.12;
+
+      if (Math.abs(targetMx - curMx) < 0.002 && Math.abs(targetMy - curMy) < 0.002) {
+        curMx = targetMx;
+        curMy = targetMy;
+        pointerRaf = 0;
+      } else {
+        pointerRaf = requestAnimationFrame(tickPointer);
+      }
+
+      hero.style.setProperty('--hero-mx', curMx.toFixed(4));
+      hero.style.setProperty('--hero-my', curMy.toFixed(4));
+    }
+
+    function kickPointer() {
+      if (!pointerRaf) {
+        pointerRaf = requestAnimationFrame(tickPointer);
+      }
+    }
+
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetMx = clamp(((e.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+      targetMy = clamp(((e.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+      kickPointer();
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', () => {
+      targetMx = 0;
+      targetMy = 0;
+      kickPointer();
+    });
+  }
 
 
   // ==========================================
@@ -654,20 +717,25 @@ document.addEventListener('click', (e) => {
   let panY = 0;
   let maxPanY = 0;
   let timelinePanProgress = 0; // 0 to 1
+  let timelineStarted = false;
 
   function getTrackBounds() {
-    let maxNodeX = 2400;
+    let maxNodeX = 0;
+    let maxNodeY = 0;
     if (timelineTree) {
       const nodes = timelineTree.querySelectorAll('.timeline-node');
       nodes.forEach(n => {
         const left = parseFloat(n.style.left) || 0;
+        const top = parseFloat(n.style.top) || 0;
         const w = n.offsetWidth || 240;
+        const h = n.offsetHeight || 60;
         if (left + w > maxNodeX) maxNodeX = left + w;
+        if (top + h > maxNodeY) maxNodeY = top + h;
       });
     }
     // Generous right breathing room so all ending nodes can be scrolled completely into view
-    const treeW = Math.max(2900, maxNodeX + 460);
-    const treeH = 580;
+    const treeW = Math.max(1200, maxNodeX + 20);
+    const treeH = Math.max(580, maxNodeY + 60);
     const padX = 480; // 40px left + 440px right padding
     const padY = 48;
     return {
@@ -690,6 +758,16 @@ document.addEventListener('click', (e) => {
 
     panX = maxPanX > 0 ? clamp(timelinePanProgress * maxPanX, 0, maxPanX) : 0;
     panY = maxPanY > 0 ? clamp(panY, 0, maxPanY) : 0;
+
+    // First time the window is measured: start vertically centred on the first message
+    if (!timelineStarted && maxPanY > 0 && timelineTree) {
+      const introEl = timelineTree.querySelector('[data-node="intro"]');
+      if (introEl) {
+        const introY = (parseFloat(introEl.style.top) || 0) + 24 + 30;
+        panY = clamp(introY - visibleH / 2, 0, maxPanY);
+        timelineStarted = true;
+      }
+    }
 
     updateTimelineTransform();
   }
@@ -917,13 +995,27 @@ document.addEventListener('click', (e) => {
       return;
     }
 
-    // Horizontal panning: mouse wheel roll down OR trackpad horizontal swipe
-    if (maxPanX <= 0) {
+    if (maxPanX <= 0 && maxPanY <= 0) {
       measureTimelineBounds();
     }
+
+    // Plain wheel scrolls up/down through the tree; Shift or a sideways swipe scrolls left/right
+    const wantsHorizontal = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    if (!wantsHorizontal && maxPanY > 0) {
+      e.preventDefault();
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 33;
+      else if (e.deltaMode === 2) dy *= 400;
+      panY = clamp(panY + (dy / timelineZoom) * 0.75, 0, maxPanY);
+      updateTimelineTransform();
+      return;
+    }
+
+    // Horizontal panning
     if (maxPanX > 0) {
       e.preventDefault();
       let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (e.shiftKey && !e.deltaX) delta = e.deltaY;
       if (e.deltaMode === 1) delta *= 33; // DOM_DELTA_LINE
       else if (e.deltaMode === 2) delta *= 400; // DOM_DELTA_PAGE
       const deltaPx = (delta / timelineZoom) * 0.75;
@@ -1008,6 +1100,12 @@ document.addEventListener('click', (e) => {
       panTimelineBy(160);
     } else if (e.key === 'ArrowLeft' || e.key === 'KeyA') {
       panTimelineBy(-160);
+    } else if (e.key === 'ArrowDown' || e.key === 'KeyS') {
+      panY = clamp(panY + 140, 0, maxPanY);
+      updateTimelineTransform();
+    } else if (e.key === 'ArrowUp' || e.key === 'KeyW') {
+      panY = clamp(panY - 140, 0, maxPanY);
+      updateTimelineTransform();
     } else if (e.key === 'PageDown') {
       panTimelineBy(420);
     } else if (e.key === 'PageUp') {

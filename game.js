@@ -35,6 +35,7 @@
 
   let running = false;
   let aborted = false;
+  let runSeen = {};   // nodes already played in the current run (for hub nodes)
 
 
   // ==========================================
@@ -167,6 +168,7 @@
 
     running = true;
     aborted = false;
+    runSeen = {};
     session++;
     const mySession = session;
 
@@ -178,6 +180,8 @@
     // Reset notification dot & initial preview
     resetNotificationDot();
     updateSidebarPreview('lia?');
+    refreshClues(false);
+    if (cluePanel) cluePanel.hidden = true;
 
     enterDesktop();
     if (taskbarApp) {
@@ -618,12 +622,14 @@
 
       // 2. Invalidate any story playback still in flight, then clear the chat
       session++;
+      runSeen = {};
       const mySession = session;
       log.innerHTML = '';
       choices.innerHTML = '';
       choices.classList.remove('is-visible');
       resetNotificationDot();
       updateSidebarPreview('lia?');
+      refreshClues(false);
 
       // Clear taskbar notification dots
       ['timeline', 'badges'].forEach(function (k) {
@@ -683,20 +689,41 @@
       pingApp('timeline');
     }
 
+    // Hub nodes (like the photo of the table) only replay their messages once per run
+    var replay = !!node.hub && !!runSeen[id];
+    runSeen[id] = true;
+
     // Type each message with typing indicator
-    for (var i = 0; i < node.messages.length; i++) {
+    for (var i = 0; !replay && i < node.messages.length; i++) {
       if (stale()) return;
 
       var msg = node.messages[i];
-      await showTyping(msg.text);
+      await showTyping(msg.photo ? 'photo' : msg.text);
       if (stale()) return;
 
-      addBubble(msg.from, msg.text);
+      if (msg.photo) {
+        addPhoto(msg);
+      } else {
+        addBubble(msg.from, msg.text);
+      }
+    }
+
+    // Clues found in this node
+    if (node.gives) {
+      node.gives.forEach(function (clueId) {
+        if (NOVEL.addClue(clueId)) {
+          addClueNote(clueId);
+        }
+      });
     }
 
     // End node: unlock the badge, then offer replay / close
     if (node.end) {
+      var secretChoice = (STORY.intro.choices || []).filter(function (c) { return c.lock; })[0];
+      var secretWas = secretChoice ? NOVEL.lockState(secretChoice.lock).ok : true;
       var result = node.ending ? NOVEL.unlock(node.ending) : null;
+      var secretNow = secretChoice ? NOVEL.lockState(secretChoice.lock).ok : true;
+      var justUnlockedSecret = !secretWas && secretNow;
 
       if (result && result.isNew) {
         pingApp('badges');
@@ -707,6 +734,11 @@
 
         if (result) {
           addEndingCard(result, node.ending);
+          var pr = NOVEL.getProgress();
+          addBubble('them', '[' + pr.endings + ' / ' + pr.totalEndings + ' endings found]');
+        }
+        if (justUnlockedSecret) {
+          addBubble('them', '[a new reply just unlocked in the very first message...]');
         }
 
         var viewBadges = document.createElement('button');
@@ -742,9 +774,94 @@
 
     // Show player choices
     if (node.choices) {
-      showChoices(node.choices);
+      showChoices(node.choices, node);
     }
   }
+
+
+  // ==========================================
+  // PHOTOS & CLUES
+  // ==========================================
+
+  function addPhoto(msg) {
+    var el = document.createElement('div');
+    el.className = 'game-bubble game-bubble--in game-bubble--photo';
+    el.innerHTML = (NOVEL.PHOTOS[msg.photo] || '') +
+      '<span class="game-photo-caption"></span>';
+    el.querySelector('.game-photo-caption').textContent = msg.text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    updateSidebarPreview('[photo] ' + msg.text);
+    resetNotificationDot();
+    playSound('receive');
+  }
+
+  function addClueNote(clueId) {
+    var clue = NOVEL.CLUES[clueId];
+    var el = document.createElement('div');
+    el.className = 'game-bubble game-bubble--note game-bubble--clue';
+    el.textContent = 'clue found: ' + clue.name;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    refreshClues(true);
+  }
+
+  var clueBtn = null;
+  var cluePanel = null;
+
+  function buildClueUI() {
+    var header = gameEl.querySelector('.game-chat-header');
+    var chat   = gameEl.querySelector('.game-chat');
+    if (!header || !chat || clueBtn) return;
+
+    clueBtn = document.createElement('button');
+    clueBtn.type = 'button';
+    clueBtn.className = 'game-clues-btn';
+    clueBtn.setAttribute('aria-label', 'Open case file');
+    header.appendChild(clueBtn);
+
+    cluePanel = document.createElement('div');
+    cluePanel.className = 'game-clues-panel';
+    cluePanel.hidden = true;
+    chat.appendChild(cluePanel);
+
+    clueBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      cluePanel.hidden = !cluePanel.hidden;
+      clueBtn.classList.remove('is-new');
+    });
+
+    chat.addEventListener('click', function (e) {
+      if (!cluePanel.hidden && !cluePanel.contains(e.target) && e.target !== clueBtn) {
+        cluePanel.hidden = true;
+      }
+    });
+
+    refreshClues(false);
+  }
+
+  function refreshClues(flash) {
+    if (!clueBtn || !cluePanel) return;
+    var list = NOVEL.getClues();
+    var found = list.filter(function (c) { return c.found; }).length;
+
+    clueBtn.textContent = 'case file ' + found + '/' + list.length;
+    if (flash) clueBtn.classList.add('is-new');
+
+    cluePanel.innerHTML = '<strong class="game-clues-title">CASE FILE</strong>' +
+      '<p class="game-clues-sub">Clues stay with you between runs. Some replies stay locked until you know the right thing.</p>';
+
+    list.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'game-clue' + (c.found ? ' is-found' : '');
+      row.innerHTML = '<span class="game-clue-name"></span><span class="game-clue-text"></span>';
+      row.querySelector('.game-clue-name').textContent = c.found ? c.name : '??? undiscovered';
+      row.querySelector('.game-clue-text').textContent = c.found ? c.text : 'Ask the right questions. Look closely at what Dan shows you.';
+      cluePanel.appendChild(row);
+    });
+  }
+
+  buildClueUI();
 
 
   // ==========================================
@@ -786,6 +903,7 @@
     if (!running || aborted) return;
 
     session++;
+    runSeen = {};
 
     log.innerHTML     = '';
     choices.innerHTML = '';
@@ -801,6 +919,10 @@
   // ==========================================
   // TYPING INDICATOR
   // ==========================================
+
+  // Click the chat to skip the current typing delay
+  var skipTyping = null;
+  log.addEventListener('click', function () { if (skipTyping) skipTyping(); });
 
   function showTyping(text) {
     return new Promise(function (resolve) {
@@ -823,10 +945,16 @@
         2200
       );
 
-      setTimeout(function () {
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        skipTyping = null;
         el.remove();
         resolve();
-      }, ms);
+      };
+      skipTyping = finish;
+      setTimeout(finish, ms);
 
     });
   }
@@ -876,39 +1004,112 @@
   // SHOW CHOICES
   // ==========================================
 
-  function showChoices(list) {
+  function showChoices(list, node) {
 
     choices.innerHTML = '';
 
-    list.forEach(function (choice) {
+    var mySession = session;
+    var timerId = null;
+    var tickId = null;
 
-      var btn = document.createElement('button');
-      btn.className = 'game-choice';
-      btn.textContent = choice.text;
+    function stopTimer() {
+      if (timerId) { clearTimeout(timerId); timerId = null; }
+      if (tickId) { clearInterval(tickId); tickId = null; }
+    }
 
-      btn.addEventListener('click', function () {
+    function pick(choice) {
 
-        var mySession = session;
+      stopTimer();
 
-        // Remove the notification dot on their name when the user answers
-        removeNotificationDot();
+      // Remove the notification dot on their name when the user answers
+      removeNotificationDot();
 
-        // Send player's reply as a bubble
-        addBubble('you', choice.text);
+      // Send player's reply as a bubble
+      addBubble('you', choice.text);
 
-        // Clear choices
+      // Clear choices
+      choices.innerHTML = '';
+      choices.classList.remove('is-visible');
+
+      // Advance story
+      if (choice.next) {
+        setTimeout(function () {
+          if (aborted || mySession !== session) return;
+          playNode(choice.next);
+        }, 600);
+      }
+    }
+
+    // Timed prompt: a draining bar. Run out of time and silence answers for you.
+    if (node && node.timed && node.timeout) {
+      var wrap = document.createElement('div');
+      wrap.className = 'game-timer';
+      wrap.innerHTML =
+        '<span class="game-timer-label">answer fast...</span>' +
+        '<span class="game-timer-track"><span class="game-timer-bar"></span></span>' +
+        '<span class="game-timer-count"></span>';
+      choices.appendChild(wrap);
+
+      var bar = wrap.querySelector('.game-timer-bar');
+      var count = wrap.querySelector('.game-timer-count');
+      var total = node.timed;
+      var left = total;
+      count.textContent = left + 's';
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          bar.style.transition = 'width ' + total + 's linear';
+          bar.style.width = '0%';
+        });
+      });
+
+      tickId = setInterval(function () {
+        left--;
+        if (left >= 0) count.textContent = left + 's';
+        if (left <= 4) wrap.classList.add('is-urgent');
+      }, 1000);
+
+      timerId = setTimeout(function () {
+        stopTimer();
+        if (aborted || mySession !== session) return;
         choices.innerHTML = '';
         choices.classList.remove('is-visible');
+        addBubble('them', '[you said nothing]');
+        setTimeout(function () {
+          if (aborted || mySession !== session) return;
+          playNode(node.timeout);
+        }, 900);
+      }, total * 1000);
+    }
 
-        // Advance story
-        if (choice.next) {
-          setTimeout(function () {
-            if (aborted || mySession !== session) return;
-            playNode(choice.next);
-          }, 600);
-        }
+    list.forEach(function (choice, idx) {
 
-      });
+      var state = NOVEL.lockState ? NOVEL.lockState(choice.lock) : { ok: true };
+      var btn = document.createElement('button');
+      btn.className = 'game-choice';
+      var already = node && node.hub && !choice.loop && runSeen[choice.next];
+
+      if (!state.ok) {
+        btn.className += ' is-locked';
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+        btn.innerHTML = '<span class="game-choice-lock">LOCKED</span>' +
+                        '<span class="game-choice-hint"></span>';
+        btn.querySelector('.game-choice-hint').textContent = state.hint;
+        choices.appendChild(btn);
+        return;
+      }
+
+      btn.innerHTML = '<span class="game-choice-key"></span><span class="game-choice-text"></span>';
+      btn.querySelector('.game-choice-key').textContent = String(idx + 1);
+      btn.querySelector('.game-choice-text').textContent = choice.text;
+      if (choice.lock) btn.className += ' is-secret';
+      if (already) {
+        btn.className += ' is-done';
+        btn.querySelector('.game-choice-text').textContent = choice.text + '  (asked)';
+      }
+
+      btn.addEventListener('click', function () { pick(choice); });
 
       choices.appendChild(btn);
 
@@ -920,7 +1121,6 @@
       log.scrollTop = log.scrollHeight;
     });
   }
-
 
   // ==========================================
   // HOOK: MAIL CLICK → LAUNCH GAME
@@ -938,9 +1138,30 @@
   }
 
 
+  // Keyboard + CTA button also open the mail
+  const mailCta = document.getElementById('mail-cta');
+  if (mailCta) {
+    mailCta.addEventListener('click', function (e) { e.stopPropagation(); launch(); });
+  }
+  if (mail) {
+    mail.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launch(); }
+    });
+  }
+
   // ==========================================
   // HOOK: ESCAPE → CLOSE GAME
   // ==========================================
+
+  // Number keys pick a reply
+  document.addEventListener('keydown', function (e) {
+    if (!/^[1-9]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!gameEl.classList.contains('is-active')) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    var btn = choices.querySelectorAll('.game-choice')[parseInt(e.key, 10) - 1];
+    if (btn && !btn.disabled && choices.classList.contains('is-visible')) btn.click();
+  });
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

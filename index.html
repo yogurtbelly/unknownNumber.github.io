@@ -8,13 +8,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.0">
+<link rel="stylesheet" href="style.css?v=6.0">
 </head>
 <body>
 
 <!-- Loading Screen -->
 <div class="loader" id="loader">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="un-logo" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <rect x="2" y="3" width="20" height="14" fill="currentColor"/>
+        <rect x="4" y="17" width="4" height="2" fill="currentColor"/>
+        <rect x="4" y="19" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="6" width="4" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="14" y="8" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="12" y="10" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="10" y="12" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="10" y="15" width="2" height="1" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="8" y="8" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+      </symbol>
+    </defs>
+  </svg>
   <div class="loader-bar" id="loader-bar"></div>
+  <div class="loader-logo" aria-hidden="true">
+    <svg class="loader-logo-base" viewBox="0 0 24 24"><use href="#un-logo"/></svg>
+    <svg class="loader-logo-fill" viewBox="0 0 24 24"><use href="#un-logo"/></svg>
+    <span class="loader-logo-name">Unknown Number</span>
+  </div>
 </div>
 
 <!-- Floating nav: collapsed pill, expands into the menu panel -->
@@ -34,13 +54,8 @@
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
-        <div class="nav-image nav-image--terminal" role="img" aria-label="Transmission signal preview">
-          <div class="nav-terminal-screen">
-            <span class="nav-terminal-badge">LIVE SIGNAL</span>
-            <div class="nav-terminal-freq">03:42 AM</div>
-            <div class="nav-terminal-msg">INCOMING TRANSMISSION...</div>
-            <div class="nav-terminal-cursor">█</div>
-          </div>
+        <div class="nav-image nav-image--terminal" role="img" aria-label="Unknown Number logo">
+          <svg class="nav-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#un-logo"/></svg>
         </div>
       </div>
       <div class="nav-socials">
@@ -86,7 +101,14 @@
 <main>
   <!-- Section 1: hero -->
   <section class="hero" id="top">
+    <div class="hero-parallax-bg" aria-hidden="true">
+      <div class="hero-parallax-grid"></div>
+      <svg class="hero-parallax-mark" viewBox="0 0 24 24"><use href="#un-logo"/></svg>
+    </div>
+    <span class="hero-parallax-chip hero-parallax-chip--tl" aria-hidden="true">03:42 AM // UNKNOWN NUMBER</span>
+    <span class="hero-parallax-chip hero-parallax-chip--br" aria-hidden="true">SIGNAL: 1 UNREAD</span>
     <h1>A late-night text from an unknown number. He thinks you're someone who disappeared years ago.</h1>
+    <div class="hero-scroll-cue" aria-hidden="true"><span>scroll</span><span class="hero-scroll-arrow">&#8595;</span></div>
   </section>
 
   <!-- Section 2: pinned while you scroll; scroll scrubs the words, then the mail -->
@@ -96,20 +118,42 @@
         <p data-fly>Late one evening, your phone vibrates with a message from a stranger asking to meet. He is convinced he is speaking to Lia—a girl who has been gone for years. Play along, uncover the truth of who they were, and discover where she went.</p>
       </div>
 
-      <figure class="mail" aria-label="1 unread message">
+      <figure class="mail" role="button" tabindex="0" aria-label="1 unread message. Click to open and start the game">
         <div class="mail-drop">
-          <span class="mail-body"></span>
-          <span class="mail-fold mail-fold--l"></span>
-          <span class="mail-fold mail-fold--r"></span>
-          <span class="mail-fold mail-fold--b"></span>
-          <span class="mail-flap"></span>
+          <svg class="mail-art" viewBox="0 0 58 40" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- letter peeking out -->
+            <g class="mail-letter">
+              <rect x="9" y="2" width="40" height="18" fill="#FFFAE9" stroke="#632526" stroke-width="1"/>
+              <rect x="13" y="6" width="20" height="1.5" fill="#BCB7A9"/>
+              <rect x="13" y="9.5" width="30" height="1.5" fill="#BCB7A9"/>
+              <rect x="13" y="13" width="16" height="1.5" fill="#BCB7A9"/>
+            </g>
+            <!-- envelope body -->
+            <rect x="2" y="12" width="54" height="26" fill="#F2D9A4" stroke="#632526" stroke-width="1.5"/>
+            <polygon points="2,12 29,28 2,38" fill="#E3C98F" stroke="#632526" stroke-width="1"/>
+            <polygon points="56,12 29,28 56,38" fill="#E3C98F" stroke="#632526" stroke-width="1"/>
+            <polygon points="2,38 29,21 56,38" fill="#D8B97C" stroke="#632526" stroke-width="1"/>
+            <!-- flap -->
+            <polygon points="2,12 56,12 29,31" fill="#EBD19A" stroke="#632526" stroke-width="1.5"/>
+            <!-- wax seal with a question mark -->
+            <rect x="25.5" y="25.5" width="7" height="7" fill="#A43032" stroke="#632526" stroke-width="1"/>
+            <rect x="27" y="27" width="3" height="1" fill="#FFFAE9"/>
+            <rect x="29" y="28" width="1" height="1" fill="#FFFAE9"/>
+            <rect x="28" y="29" width="1" height="1" fill="#FFFAE9"/>
+            <rect x="28" y="31" width="1" height="1" fill="#FFFAE9"/>
+          </svg>
           <span class="pin" aria-hidden="true">1</span>
         </div>
       </figure>
 
+      <button class="mail-cta" id="mail-cta" type="button" aria-label="Open the message to start the game">
+        <span class="mail-cta-arrow" aria-hidden="true">&#9650;</span>
+        <span class="mail-cta-text">click the message to play</span>
+      </button>
+
       <!-- Bottom elements from layout mockup -->
       <div class="about-bottom-left">incoming transmission // 03:42 am</div>
-      <div class="about-bottom-right" role="img" aria-label="Image placeholder"></div>
+      <div class="about-bottom-right" role="img" aria-label="Unknown Number logo"><svg class="about-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#un-logo"/></svg></div>
 
       <!-- Game lives directly inside .about-stage -->
       <div class="game" id="game" aria-hidden="true">
@@ -239,7 +283,7 @@
                 <div class="win-settings-stats-card">
                   <div class="win-stat-row">
                     <span class="win-stat-label">Endings Discovered:</span>
-                    <strong class="win-stat-val" id="settings-endings-count">0 / 6</strong>
+                    <strong class="win-stat-val" id="settings-endings-count">0 / 11</strong>
                   </div>
                   <div class="win-stat-row">
                     <span class="win-stat-label">Messages Lit:</span>
@@ -336,7 +380,7 @@
                 <div class="timeline-header">
                   <div class="timeline-header-info">
                     <h2 class="timeline-title">Timeline Matrix</h2>
-                    <span class="timeline-stats-chip" id="timeline-stats-chip">5 Endings • 17 Branches</span>
+                    <span class="timeline-stats-chip" id="timeline-stats-chip">11 Endings • 42 Branches</span>
                   </div>
 
                   <div class="timeline-toolbar" role="toolbar" aria-label="Timeline navigation and zoom controls">
@@ -481,7 +525,52 @@
       <div class="updates-grid">
         <article class="update-card update-card--latest">
           <div class="update-card-top">
-            <span class="update-version">v1.2.0 — LATEST</span>
+            <span class="update-version">v1.5.0 — LATEST</span>
+            <span class="update-date">December 9, 2026</span>
+          </div>
+          <h3 class="update-name">The Third Cup: Photos, Clues &amp; a Darker Story</h3>
+          <p class="update-summary">Dan is hiding something. Ask for a photo, look closely, and what you find unlocks parts of the story that stay shut otherwise.</p>
+          <ul class="update-points">
+            <li><strong>Ask for Photos:</strong> Dan sends pixel photos of the cafe table and the back of Lia's postcard. Every detail in them can be questioned.</li>
+            <li><strong>Case File &amp; Clues:</strong> Five clues to find, kept between runs. Locked replies now open with the right clue, not just the right endings.</li>
+            <li><strong>More Drama:</strong> A third cup nobody ordered, a receipt that does not add up, a figure in the window, and a car that follows. Two new endings, <em>The Third Cup</em> and <em>Night Drive</em>, and a new timed confrontation.</li>
+            <li><strong>New Envelope:</strong> The mail on the home screen is now a proper sealed envelope with a letter inside and a wax seal.</li>
+            <li><strong>Click Prompt:</strong> Pulsing rings and a label make it clear the message is what starts the game.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-card-top">
+            <span class="update-version">v1.4.0</span>
+            <span class="update-date">December 9, 2026</span>
+          </div>
+          <h3 class="update-name">Open Channels: About, Contact &amp; Loading Logo</h3>
+          <p class="update-summary">The About and Contact pages are finished, and the loading screen now has a logo that fills in with the progress bar.</p>
+          <ul class="update-points">
+            <li><strong>About Page:</strong> Premise, cast (Dan, Lia, You), how-to-play guide, and a live endings checklist read from your saved progress.</li>
+            <li><strong>Contact Page:</strong> Working transmitter form with topic picker, character counter, send chime, and a receipt that opens your email app with the message filled in.</li>
+            <li><strong>Loading Logo:</strong> A pixel speech-bubble logo fills left to right in sync with the loading bar on every page.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-card-top">
+            <span class="update-version">v1.3.0</span>
+            <span class="update-date">December 9, 2026</span>
+          </div>
+          <h3 class="update-name">Locked Paths, Timed Replies &amp; Secret Endings</h3>
+          <p class="update-summary">A gameplay overhaul that adds gated choices, pressure moments and three new endings, bringing the total to nine.</p>
+          <ul class="update-points">
+            <li><strong>Locked Replies:</strong> Some choices stay greyed out with a hint until you reach the right endings, then unlock and glow.</li>
+            <li><strong>Timed Replies:</strong> A draining bar on tense moments. Stay silent too long and the story answers for you.</li>
+            <li><strong>New Endings:</strong> <em>Left on Read</em>, <em>Unsent Letter</em>, and a hidden secret ending, each with its own pixel badge.</li>
+            <li><strong>Quality of Life:</strong> Number keys 1-9 pick replies, click the chat to skip typing, endings counter after each run, and the timeline grew to 27 messages.</li>
+          </ul>
+        </article>
+
+        <article class="update-card">
+          <div class="update-card-top">
+            <span class="update-version">v1.2.0</span>
             <span class="update-date">October 15, 2026</span>
           </div>
           <h3 class="update-name">Desktop Reconnection &amp; Audio Transmissions</h3>
@@ -544,8 +633,8 @@
   </div>
 </footer>
 
-<script src="story.js?v=2.0"></script>
-<script src="script.js?v=2.0"></script>
-<script src="game.js?v=2.0"></script>
+<script src="story.js?v=6.0"></script>
+<script src="script.js?v=6.0"></script>
+<script src="game.js?v=6.0"></script>
 </body>
 </html>

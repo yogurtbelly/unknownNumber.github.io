@@ -14,7 +14,27 @@
 
 <!-- Loading Screen -->
 <div class="loader" id="loader">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="un-logo" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <rect x="2" y="3" width="20" height="14" fill="currentColor"/>
+        <rect x="4" y="17" width="4" height="2" fill="currentColor"/>
+        <rect x="4" y="19" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="6" width="4" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="14" y="8" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="12" y="10" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="10" y="12" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="10" y="15" width="2" height="1" style="fill:var(--un-logo-hole,#1d2317)"/>
+        <rect x="8" y="8" width="2" height="2" style="fill:var(--un-logo-hole,#1d2317)"/>
+      </symbol>
+    </defs>
+  </svg>
   <div class="loader-bar" id="loader-bar"></div>
+  <div class="loader-logo" aria-hidden="true">
+    <svg class="loader-logo-base" viewBox="0 0 24 24"><use href="#un-logo"/></svg>
+    <svg class="loader-logo-fill" viewBox="0 0 24 24"><use href="#un-logo"/></svg>
+    <span class="loader-logo-name">Unknown Number</span>
+  </div>
 </div>
 
 <!-- Floating nav: collapsed pill, expands into the menu panel -->
@@ -34,13 +54,8 @@
           <li><a href="about.html" class="is-current" aria-current="page">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
-        <div class="nav-image nav-image--terminal" role="img" aria-label="Transmission signal preview">
-          <div class="nav-terminal-screen">
-            <span class="nav-terminal-badge">LIVE SIGNAL</span>
-            <div class="nav-terminal-freq">03:42 AM</div>
-            <div class="nav-terminal-msg">INCOMING TRANSMISSION...</div>
-            <div class="nav-terminal-cursor">█</div>
-          </div>
+        <div class="nav-image nav-image--terminal" role="img" aria-label="Unknown Number logo">
+          <svg class="nav-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#un-logo"/></svg>
         </div>
       </div>
       <div class="nav-socials">
@@ -83,146 +98,128 @@
 </header>
 <div class="nav-dim" aria-hidden="true"></div>
 
-<!-- Main Under Construction Screen -->
-<main class="construction-main">
-  <div class="construction-container">
+<main class="doc-main">
+  <div class="doc-container">
 
-    <div class="construction-window">
-      <!-- Titlebar -->
+    <div class="construction-window doc-window">
       <div class="game-titlebar">
         <div class="game-titlebar-lead">
-          <span class="game-titlebar-icon">🚧</span>
-          <span class="game-titlebar-title">Sector Archive // Reconstruction Protocol</span>
+          <span class="game-titlebar-icon">📁</span>
+          <span class="game-titlebar-title">About // Unknown Number</span>
         </div>
         <div class="game-titlebar-controls">
-          <button class="game-win-btn" type="button" aria-label="Minimize">─</button>
-          <button class="game-win-btn" type="button" aria-label="Maximize">□</button>
-          <button class="game-win-btn" type="button" aria-label="Close">✕</button>
+          <a class="game-win-btn" href="index.html#top" aria-label="Back to game">✕</a>
         </div>
       </div>
-
-      <!-- Hazard Stripes -->
       <div class="construction-hazard-banner"></div>
 
-      <!-- Window Content -->
-      <div class="construction-body">
+      <div class="doc-body">
+        <header class="doc-hero">
+          <span class="construction-badge">ABOUT // THE ARCHIVE</span>
+          <h1 class="doc-title">Somebody is texting a number that isn't theirs anymore.</h1>
+          <p class="doc-lede">
+            <strong>Unknown Number</strong> is a short, branching text-message visual novel. At 03:42 AM a stranger named Dan
+            messages you, certain he's reaching Lia, someone who left three years ago. Every reply you choose changes what he
+            believes, what he asks, and how the conversation ends.
+          </p>
+        </header>
 
-        <!-- Pixel Construction Art -->
-        <div class="construction-art-wrapper">
-          <svg class="pixel-construction-graphic" viewBox="0 0 160 96" width="320" height="192" aria-label="Under Construction Pixel Art" shape-rendering="crispEdges">
-            <!-- Ground Base Line -->
-            <rect x="12" y="86" width="136" height="4" fill="#0b0e14"/>
-            <rect x="20" y="88" width="120" height="2" fill="#080a0e"/>
-
-            <!-- LEFT TRAFFIC CONE -->
-            <rect x="16" y="82" width="24" height="4" fill="#121521"/>
-            <rect x="18" y="80" width="20" height="2" fill="#5A1510"/>
-            <rect x="20" y="74" width="16" height="6" fill="#A43032"/>
-            <rect x="22" y="66" width="12" height="8" fill="#F3EFE0"/>
-            <rect x="24" y="58" width="8" height="8" fill="#A43032"/>
-            <rect x="25" y="52" width="6" height="6" fill="#F3EFE0"/>
-            <rect x="26" y="46" width="4" height="6" fill="#A43032"/>
-            <rect x="27" y="44" width="2" height="2" fill="#F2D9A4"/>
-
-            <!-- RIGHT TRAFFIC CONE -->
-            <rect x="120" y="82" width="24" height="4" fill="#121521"/>
-            <rect x="122" y="80" width="20" height="2" fill="#5A1510"/>
-            <rect x="124" y="74" width="16" height="6" fill="#A43032"/>
-            <rect x="126" y="66" width="12" height="8" fill="#F3EFE0"/>
-            <rect x="128" y="58" width="8" height="8" fill="#A43032"/>
-            <rect x="129" y="52" width="6" height="6" fill="#F3EFE0"/>
-            <rect x="130" y="46" width="4" height="6" fill="#A43032"/>
-            <rect x="131" y="44" width="2" height="2" fill="#F2D9A4"/>
-
-            <!-- CENTER BARRICADE -->
-            <!-- Left Legs -->
-            <rect x="44" y="32" width="4" height="52" fill="#363d4f"/>
-            <rect x="40" y="62" width="4" height="22" fill="#252a38"/>
-            <rect x="48" y="62" width="4" height="22" fill="#252a38"/>
-            <rect x="38" y="82" width="16" height="4" fill="#121521"/>
-            <rect x="45" y="36" width="2" height="2" fill="#8B93A7"/>
-            <rect x="45" y="54" width="2" height="2" fill="#8B93A7"/>
-
-            <!-- Right Legs -->
-            <rect x="112" y="32" width="4" height="52" fill="#363d4f"/>
-            <rect x="108" y="62" width="4" height="22" fill="#252a38"/>
-            <rect x="116" y="62" width="4" height="22" fill="#252a38"/>
-            <rect x="106" y="82" width="16" height="4" fill="#121521"/>
-            <rect x="113" y="36" width="2" height="2" fill="#8B93A7"/>
-            <rect x="113" y="54" width="2" height="2" fill="#8B93A7"/>
-
-            <!-- Upper Striped Board -->
-            <rect x="36" y="34" width="88" height="14" fill="#121521"/>
-            <rect x="38" y="36" width="84" height="10" fill="#F2D9A4"/>
-            <polygon points="42,36 50,36 42,46 38,46" fill="#A43032"/>
-            <polygon points="56,36 66,36 56,46 46,46" fill="#A43032"/>
-            <polygon points="72,36 82,36 72,46 62,46" fill="#A43032"/>
-            <polygon points="88,36 98,36 88,46 78,46" fill="#A43032"/>
-            <polygon points="104,36 114,36 104,46 94,46" fill="#A43032"/>
-            <polygon points="120,36 122,36 120,46 110,46" fill="#A43032"/>
-
-            <!-- Lower Striped Board -->
-            <rect x="36" y="52" width="88" height="12" fill="#121521"/>
-            <rect x="38" y="54" width="84" height="8" fill="#F2D9A4"/>
-            <polygon points="44,54 52,54 44,62 38,62" fill="#A43032"/>
-            <polygon points="58,54 66,54 58,62 50,62" fill="#A43032"/>
-            <polygon points="72,54 80,54 72,62 64,62" fill="#A43032"/>
-            <polygon points="86,54 94,54 86,62 78,62" fill="#A43032"/>
-            <polygon points="100,54 108,54 100,62 92,62" fill="#A43032"/>
-            <polygon points="114,54 122,54 114,62 106,62" fill="#A43032"/>
-
-            <!-- Flashing Beacon Warning Light -->
-            <rect x="76" y="28" width="8" height="6" fill="#121521"/>
-            <rect x="74" y="16" width="12" height="12" fill="#F2D9A4" class="pixel-beacon-glow"/>
-            <rect x="76" y="18" width="8" height="8" fill="#FFA500"/>
-            <rect x="78" y="20" width="4" height="4" fill="#FFFFFF"/>
-            <rect x="75" y="14" width="10" height="2" fill="#121521"/>
-
-            <!-- Hanging Warning Sign -->
-            <rect x="68" y="42" width="24" height="20" fill="#121521"/>
-            <rect x="70" y="44" width="20" height="16" fill="#F2D9A4"/>
-            <rect x="78" y="46" width="4" height="7" fill="#A43032"/>
-            <rect x="78" y="55" width="4" height="3" fill="#A43032"/>
-          </svg>
-        </div>
-
-        <span class="construction-badge">SYSTEM CODE: 503 // ARCHIVE RESTORATION</span>
-        <h1 class="construction-title">About Sector Under Construction</h1>
-        <p class="construction-text">
-          The narrative archives, character dossiers on Lia &amp; Dan, and lore records are currently undergoing system reconstruction. Our database is being restructured to decrypt the full chronology of the mysterious 03:42 AM messages.
-        </p>
-
-        <!-- Progress Box -->
-        <div class="construction-progress-card">
-          <div class="construction-progress-top">
-            <strong>ARCHIVE REBUILD PROGRESS</strong>
-            <span>68% COMPLETE</span>
+        <section class="doc-section">
+          <h2 class="doc-h2">The cast</h2>
+          <div class="doc-grid doc-grid--3">
+            <article class="doc-card">
+              <span class="doc-card-tag">THE SENDER</span>
+              <h3>Dan</h3>
+              <p>Runs on hope and one cafe table by the window. He has kept the thread open for years and still goes every Sunday, just in case.</p>
+            </article>
+            <article class="doc-card">
+              <span class="doc-card-tag">THE ABSENT</span>
+              <h3>Lia</h3>
+              <p>Green scarf, always cold, laughs too loud in libraries. Her list of places to go had a lake town at number one.</p>
+            </article>
+            <article class="doc-card">
+              <span class="doc-card-tag">THE RECEIVER</span>
+              <h3>You</h3>
+              <p>The wrong number, or the right one. Play along, tell the truth, or hang up. Whatever you say, he will believe some of it.</p>
+            </article>
           </div>
-          <div class="construction-progress-track">
-            <div class="construction-progress-fill" style="width: 68%;"></div>
-          </div>
-          <span class="construction-progress-sub">Subroutines active: indexing character files, compiling timeline logs.</span>
-        </div>
+        </section>
 
-        <!-- Navigation Actions -->
+        <section class="doc-section">
+          <h2 class="doc-h2">How to play</h2>
+          <ul class="doc-list">
+            <li><strong>Open the mail</strong> on the home screen to start the conversation. Close it any time and your progress stays saved in this browser.</li>
+            <li><strong>Choose a reply.</strong> Click it, or press the matching number key <kbd>1</kbd>–<kbd>9</kbd>. Click the chat to skip a typing delay.</li>
+            <li><strong>Locked replies.</strong> Some replies are greyed out with a hint. They open when you have reached certain endings <em>or</em> found the right clue.</li>
+            <li><strong>Ask for photos.</strong> Dan will send pictures if you ask. Look closely: the details you spot become clues in your <strong>case file</strong>, and clues are remembered between runs.</li>
+            <li><strong>Timed replies.</strong> At a few tense moments a bar drains. Wait too long and silence answers for you.</li>
+            <li><strong>Timeline</strong> maps every message you have discovered and every branch still hidden. <strong>Badges</strong> collect your endings.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Endings <span class="doc-count" id="about-ending-count">0 / 11 found</span></h2>
+          <p class="doc-note">Pulled live from your saved progress. Locked ones stay a mystery.</p>
+          <ul class="doc-endings" id="about-endings">
+            <li data-ending="hung_up"><span class="doc-end-dot"></span><b>Wrong Number</b><i>You hung up on someone still waiting.</i></li>
+            <li data-ending="caught"><span class="doc-end-dot"></span><b>Caught Lying</b><i>You pretended. Dan saw through it.</i></li>
+            <li data-ending="empty_chair"><span class="doc-end-dot"></span><b>Empty Chair</b><i>You promised to come. Nobody sat down.</i></li>
+            <li data-ending="closure"><span class="doc-end-dot"></span><b>Closure</b><i>A goodbye, years late.</i></li>
+            <li data-ending="truth"><span class="doc-end-dot"></span><b>The Truth</b><i>Dan finally hears that Lia is gone.</i></li>
+            <li data-ending="where_she_went"><span class="doc-end-dot"></span><b>Where She Went</b><i>A lighthouse, a lake, and a reason to stop waiting.</i></li>
+            <li data-ending="silence"><span class="doc-end-dot"></span><b>Left on Read</b><i>Some silences answer for you.</i></li>
+            <li data-ending="letter"><span class="doc-end-dot"></span><b>Unsent Letter</b><i>Three years of words found somewhere to go.</i></li>
+            <li data-ending="third_cup"><span class="doc-end-dot"></span><b>The Third Cup</b><i>Someone leaves a cup for Dan. You asked who.</i></li>
+            <li data-ending="night_drive"><span class="doc-end-dot"></span><b>Night Drive</b><i>You rode along. Somebody was already following.</i></li>            <li data-ending="lighthouse" data-secret="true"><span class="doc-end-dot"></span><b>???</b><i>A secret ending. You will know it when you find it.</i></li>
+          </ul>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Credits &amp; tools</h2>
+          <div class="doc-grid doc-grid--2">
+            <article class="doc-card">
+              <span class="doc-card-tag">MADE BY</span>
+              <p>Website, writing and design by <strong>yves</strong>, built as a midterm project for Sampoerna University.</p>
+            </article>
+            <article class="doc-card">
+              <span class="doc-card-tag">BUILT WITH</span>
+              <p>Plain HTML, CSS and JavaScript. No frameworks. Fonts: PP Mondwest, PP Neue Bit, Inter, Pixelify Sans. Message sounds by froey (Freesound).</p>
+            </article>
+          </div>
+        </section>
+
         <div class="construction-actions">
-          <a href="index.html#top" class="construction-btn construction-btn--primary">
-            <span>◄ Return to Game (Home)</span>
-          </a>
-          <a href="index.html#update" class="construction-btn construction-btn--secondary">
-            <span>📜 View Dev Updates</span>
-          </a>
-          <a href="contact.html" class="construction-btn construction-btn--secondary">
-            <span>📡 Contact Terminal</span>
-          </a>
+          <a href="index.html#top" class="construction-btn construction-btn--primary"><span>◄ Play the game</span></a>
+          <a href="index.html#update" class="construction-btn construction-btn--secondary"><span>📜 Update logs</span></a>
+          <a href="contact.html" class="construction-btn construction-btn--secondary"><span>📡 Contact</span></a>
         </div>
-
       </div>
     </div>
 
   </div>
 </main>
 
+<script>
+(function () {
+  try {
+    var saved = JSON.parse(localStorage.getItem('nyna_unknown_number_v1'));
+    var found = (saved && saved.endings) || {};
+    var n = 0;
+    document.querySelectorAll('#about-endings li').forEach(function (li) {
+      var k = li.getAttribute('data-ending');
+      if (found[k]) {
+        n++;
+        li.classList.add('is-found');
+        if (li.getAttribute('data-secret')) {
+          li.querySelector('b').textContent = 'Lighthouse Keeper';
+          li.querySelector('i').textContent = 'You knew where she was. Dan drove north to meet the light.';
+        }
+      }
+    });
+    document.getElementById('about-ending-count').textContent = n + ' / ' + document.querySelectorAll('#about-endings li').length + ' found';
+  } catch (e) {}
+})();
+</script>
 <!-- Footer -->
 <footer class="footer" id="footer">
   <div class="footer-bar">
