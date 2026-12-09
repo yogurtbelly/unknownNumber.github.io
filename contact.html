@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact // Unknown Number</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7.0">
 </head>
 <body class="page-construction">
 
@@ -40,7 +41,10 @@
 <!-- Floating nav: collapsed pill, expands into the menu panel -->
 <header class="nav" id="nav">
   <div class="nav-bar">
-    <a class="nav-brand" href="index.html#top">Unknown Number</a>
+    <a class="nav-brand" href="index.html#top">
+      <svg class="nav-brand-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#un-logo"/></svg>
+      <span>Unknown Number</span>
+    </a>
     <button class="nav-toggle" id="nav-toggle" type="button"
             aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"></button>
   </div>
