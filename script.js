@@ -362,51 +362,130 @@ document.addEventListener('click', (e) => {
 
 
   // ==========================================
-  // HERO POINTER PARALLAX
+  // HERO IRIS TRACKING & CURSOR CARD TRAIL
   // ==========================================
 
   if (hero) {
-    let targetMx = 0;
-    let targetMy = 0;
-    let curMx = 0;
-    let curMy = 0;
-    let pointerRaf = 0;
+    const iris = hero.querySelector('[data-move="iris"]');
+    const trail = document.getElementById('hero-trail');
 
-    function tickPointer() {
-      curMx += (targetMx - curMx) * 0.12;
-      curMy += (targetMy - curMy) * 0.12;
+    let targetIrisX = 0;
+    let targetIrisY = 0;
+    let curIrisX = 0;
+    let curIrisY = 0;
+    let irisRaf = 0;
 
-      if (Math.abs(targetMx - curMx) < 0.002 && Math.abs(targetMy - curMy) < 0.002) {
-        curMx = targetMx;
-        curMy = targetMy;
-        pointerRaf = 0;
+    function tickIris() {
+      curIrisX += (targetIrisX - curIrisX) * 0.16;
+      curIrisY += (targetIrisY - curIrisY) * 0.16;
+
+      if (Math.abs(targetIrisX - curIrisX) < 0.02 && Math.abs(targetIrisY - curIrisY) < 0.02) {
+        curIrisX = targetIrisX;
+        curIrisY = targetIrisY;
+        irisRaf = 0;
       } else {
-        pointerRaf = requestAnimationFrame(tickPointer);
+        irisRaf = requestAnimationFrame(tickIris);
       }
 
-      hero.style.setProperty('--hero-mx', curMx.toFixed(4));
-      hero.style.setProperty('--hero-my', curMy.toFixed(4));
+      if (iris) {
+        iris.style.transform = 'translate(' + curIrisX.toFixed(2) + 'px, ' + curIrisY.toFixed(2) + 'px)';
+      }
     }
 
-    function kickPointer() {
-      if (!pointerRaf) {
-        pointerRaf = requestAnimationFrame(tickPointer);
+    function kickIris() {
+      if (iris && !irisRaf) {
+        irisRaf = requestAnimationFrame(tickIris);
       }
+    }
+
+    const TRAIL_CARDS = [
+      // 1. Cafe window with 3 cups
+      '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect width="40" height="30" fill="#1d2317"/><rect x="3" y="2" width="34" height="15" fill="#4d6b78"/><rect x="19" y="2" width="2" height="15" fill="#1d2317"/><rect x="2" y="19" width="36" height="3" fill="#8a5a35"/><rect x="10" y="16" width="5" height="3" fill="#FFFAE9"/><rect x="17" y="16" width="5" height="3" fill="#FFFAE9"/><rect x="24" y="16" width="5" height="3" fill="#A43032"/><rect x="28" y="6" width="4" height="8" fill="#161b10" opacity="0.7"/></svg>',
+      // 2. Lighthouse over grey water
+      '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect width="40" height="30" fill="#1d2317"/><rect y="20" width="40" height="10" fill="#4d6b78"/><rect x="17" y="6" width="6" height="16" fill="#FFFAE9"/><rect x="16" y="10" width="8" height="3" fill="#A43032"/><rect x="16" y="16" width="8" height="3" fill="#A43032"/><rect x="18" y="3" width="4" height="3" fill="#F2D9A4"/><rect x="6" y="4" width="10" height="1" fill="#F2D9A4" opacity="0.6"/><rect x="24" y="4" width="10" height="1" fill="#F2D9A4" opacity="0.6"/></svg>',
+      // 3. Postcard back with postmark
+      '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect width="40" height="30" fill="#23281c"/><rect x="3" y="3" width="34" height="24" fill="#F2D9A4"/><rect x="19" y="6" width="1" height="18" fill="#B49965"/><rect x="6" y="8" width="10" height="1" fill="#632526"/><rect x="6" y="12" width="11" height="1" fill="#632526"/><rect x="6" y="16" width="8" height="1" fill="#632526"/><rect x="27" y="6" width="7" height="9" fill="#FFFAE9" stroke="#A43032" stroke-width="1"/><rect x="22" y="12" width="6" height="6" fill="none" stroke="#A43032" stroke-width="1"/></svg>',
+      // 4. Green scarf on wooden chair
+      '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect width="40" height="30" fill="#161b10"/><rect x="10" y="6" width="3" height="20" fill="#5a3a22"/><rect x="10" y="6" width="18" height="3" fill="#5a3a22"/><rect x="10" y="19" width="20" height="3" fill="#8a5a35"/><rect x="12" y="9" width="14" height="4" fill="#5f8f4a"/><rect x="12" y="13" width="5" height="9" fill="#5f8f4a"/><rect x="21" y="13" width="5" height="7" fill="#4a7339"/></svg>',
+      // 5. Sealed letter at 03:42 AM
+      '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect width="40" height="30" fill="#1d2317"/><rect x="5" y="7" width="30" height="18" fill="#F2D9A4"/><polygon points="5,7 20,18 35,7" fill="#D8B97C"/><rect x="17" y="14" width="6" height="6" fill="#A43032"/><rect x="19" y="15" width="2" height="1" fill="#FFFAE9"/><rect x="19" y="18" width="2" height="1" fill="#FFFAE9"/></svg>'
+    ];
+
+    let cardIndex = 0;
+    let lastSpawnX = -999;
+    let lastSpawnY = -999;
+
+    function spawnTrailCard(x, y, dx, dy) {
+      if (!trail) return;
+      while (trail.childElementCount >= 12) {
+        trail.firstElementChild.remove();
+      }
+
+      const card = document.createElement('div');
+      card.className = 'hero-trail-card';
+      card.style.left = x.toFixed(1) + 'px';
+      card.style.top = y.toFixed(1) + 'px';
+
+      const rot = (Math.random() * 18 - 9).toFixed(1);
+      const driftX = clamp(dx * 0.35, -36, 36).toFixed(1);
+      const driftY = clamp(dy * 0.35 - 10, -36, 36).toFixed(1);
+      card.style.setProperty('--rot', rot + 'deg');
+      card.style.setProperty('--dx', driftX + 'px');
+      card.style.setProperty('--dy', driftY + 'px');
+      card.innerHTML = TRAIL_CARDS[cardIndex % TRAIL_CARDS.length];
+      cardIndex++;
+
+      trail.appendChild(card);
+
+      let removed = false;
+      const cleanup = () => {
+        if (removed) return;
+        removed = true;
+        card.remove();
+      };
+      card.addEventListener('animationend', cleanup, { once: true });
+      setTimeout(cleanup, 1100);
     }
 
     hero.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
-      const rect = hero.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      targetMx = clamp(((e.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
-      targetMy = clamp(((e.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
-      kickPointer();
+      if (document.body.classList.contains('game-open')) return;
+
+      const heroRect = hero.getBoundingClientRect();
+      if (!heroRect.width || !heroRect.height) return;
+
+      // Iris tracking relative to top split emblem
+      const emblem = hero.querySelector('.hero-emblem-half--top');
+      const eRect = emblem ? emblem.getBoundingClientRect() : heroRect;
+      const eCx = eRect.left + eRect.width / 2;
+      const eCy = eRect.top + eRect.height / 2;
+      const nx = clamp((e.clientX - eCx) / (heroRect.width * 0.4), -1, 1);
+      const ny = clamp((e.clientY - eCy) / (heroRect.height * 0.4), -1, 1);
+      targetIrisX = nx * 4;
+      targetIrisY = ny * 2;
+      kickIris();
+
+      // Trail spawning (only while hero is visible)
+      if (scrollY < hero.offsetHeight * 0.9) {
+        const lx = e.clientX - heroRect.left;
+        const ly = e.clientY - heroRect.top;
+        const dist = Math.hypot(lx - lastSpawnX, ly - lastSpawnY);
+        if (dist >= 90) {
+          const dx = lastSpawnX < 0 ? 0 : lx - lastSpawnX;
+          const dy = lastSpawnY < 0 ? 0 : ly - lastSpawnY;
+          lastSpawnX = lx;
+          lastSpawnY = ly;
+          spawnTrailCard(lx, ly, dx, dy);
+        }
+      }
     }, { passive: true });
 
     hero.addEventListener('pointerleave', () => {
-      targetMx = 0;
-      targetMy = 0;
-      kickPointer();
+      targetIrisX = 0;
+      targetIrisY = 0;
+      kickIris();
+      lastSpawnX = -999;
+      lastSpawnY = -999;
     });
   }
 

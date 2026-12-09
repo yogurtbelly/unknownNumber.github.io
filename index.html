@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6.0">
+<link rel="stylesheet" href="style.css?v=7.0">
 </head>
 <body>
 
@@ -40,7 +40,10 @@
 <!-- Floating nav: collapsed pill, expands into the menu panel -->
 <header class="nav" id="nav">
   <div class="nav-bar">
-    <a class="nav-brand" href="#top">Unknown Number</a>
+    <a class="nav-brand" href="#top">
+      <svg class="nav-brand-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#un-logo"/></svg>
+      <span>Unknown Number</span>
+    </a>
     <button class="nav-toggle" id="nav-toggle" type="button"
             aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"></button>
   </div>
@@ -101,13 +104,62 @@
 <main>
   <!-- Section 1: hero -->
   <section class="hero" id="top">
-    <div class="hero-parallax-bg" aria-hidden="true">
-      <div class="hero-parallax-grid"></div>
-      <svg class="hero-parallax-mark" viewBox="0 0 24 24"><use href="#un-logo"/></svg>
+    <div class="hero-trail" id="hero-trail" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-emblem-half hero-emblem-half--top" aria-hidden="true">
+        <svg viewBox="0 0 36 14" shape-rendering="crispEdges">
+          <rect x="17" y="0" width="2" height="8" fill="#A43032"/>
+          <rect x="16" y="3" width="4" height="5" fill="#A43032"/>
+          <rect x="9" y="2" width="2" height="2" fill="#A43032"/>
+          <rect x="11" y="4" width="2" height="2" fill="#A43032"/>
+          <rect x="13" y="6" width="2" height="2" fill="#A43032"/>
+          <rect x="25" y="2" width="2" height="2" fill="#A43032"/>
+          <rect x="23" y="4" width="2" height="2" fill="#A43032"/>
+          <rect x="21" y="6" width="2" height="2" fill="#A43032"/>
+          <rect x="3" y="8" width="5" height="2" fill="#A43032"/>
+          <rect x="28" y="8" width="5" height="2" fill="#A43032"/>
+          <rect x="12" y="8" width="12" height="2" fill="#A43032"/>
+          <rect x="9" y="10" width="4" height="2" fill="#A43032"/>
+          <rect x="23" y="10" width="4" height="2" fill="#A43032"/>
+          <rect x="6" y="12" width="4" height="2" fill="#A43032"/>
+          <rect x="26" y="12" width="4" height="2" fill="#A43032"/>
+          <g class="hero-emblem-iris" data-move="iris">
+            <rect x="15" y="11" width="6" height="4" fill="#A43032"/>
+            <rect x="16" y="10" width="4" height="5" fill="#A43032"/>
+            <rect x="17" y="11" width="2" height="2" fill="#FFFAE9"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="hero-caption">[INCOMING TRANSMISSION // 03:42 AM]</p>
+
+      <h1>
+        <span class="hero-line">A late-night <svg class="hero-inline-icon hero-inline-icon--red" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="7" width="4" height="3" fill="currentColor"/></svg> text from</span>
+        <span class="hero-line">an unknown <svg class="hero-inline-icon hero-inline-icon--olive" viewBox="0 0 24 24" aria-hidden="true"><use href="#un-logo"/></svg> number. He thinks</span>
+        <span class="hero-line">you're someone <span class="hero-inline-photo" aria-hidden="true"><svg viewBox="0 0 32 16" shape-rendering="crispEdges"><rect width="32" height="16" fill="#23281c"/><rect y="11" width="32" height="5" fill="#4d6b78"/><rect x="14" y="3" width="4" height="9" fill="#FFFAE9"/><rect x="13" y="6" width="6" height="2" fill="#A43032"/><rect x="13" y="10" width="6" height="2" fill="#A43032"/><rect x="15" y="1" width="2" height="2" fill="#F2D9A4"/><rect x="6" y="2" width="7" height="1" fill="#F2D9A4" opacity="0.65"/><rect x="19" y="2" width="7" height="1" fill="#F2D9A4" opacity="0.65"/><rect x="1" y="13" width="10" height="1" fill="#D2E5C5" opacity="0.5"/><rect x="20" y="14" width="9" height="1" fill="#D2E5C5" opacity="0.5"/></svg></span> gone years ago.</span>
+      </h1>
+
+      <p class="hero-caption">[1 UNREAD MESSAGE // REPLY AT YOUR OWN RISK]</p>
+
+      <div class="hero-emblem-half hero-emblem-half--bottom" aria-hidden="true">
+        <svg viewBox="0 14 36 14" shape-rendering="crispEdges">
+          <rect x="6" y="14" width="24" height="2" fill="#A43032"/>
+          <rect x="3" y="16" width="5" height="2" fill="#A43032"/>
+          <rect x="28" y="16" width="5" height="2" fill="#A43032"/>
+          <rect x="10" y="16" width="16" height="2" fill="#A43032"/>
+          <rect x="16" y="18" width="4" height="4" fill="#A43032"/>
+          <rect x="17" y="22" width="2" height="6" fill="#A43032"/>
+          <rect x="13" y="18" width="2" height="2" fill="#A43032"/>
+          <rect x="11" y="20" width="2" height="2" fill="#A43032"/>
+          <rect x="9" y="22" width="2" height="2" fill="#A43032"/>
+          <rect x="21" y="18" width="2" height="2" fill="#A43032"/>
+          <rect x="23" y="20" width="2" height="2" fill="#A43032"/>
+          <rect x="25" y="22" width="2" height="2" fill="#A43032"/>
+        </svg>
+      </div>
     </div>
-    <span class="hero-parallax-chip hero-parallax-chip--tl" aria-hidden="true">03:42 AM // UNKNOWN NUMBER</span>
-    <span class="hero-parallax-chip hero-parallax-chip--br" aria-hidden="true">SIGNAL: 1 UNREAD</span>
-    <h1>A late-night text from an unknown number. He thinks you're someone who disappeared years ago.</h1>
+
     <div class="hero-scroll-cue" aria-hidden="true"><span>scroll</span><span class="hero-scroll-arrow">&#8595;</span></div>
   </section>
 
@@ -633,8 +685,8 @@
   </div>
 </footer>
 
-<script src="story.js?v=6.0"></script>
-<script src="script.js?v=6.0"></script>
-<script src="game.js?v=6.0"></script>
+<script src="story.js?v=7.0"></script>
+<script src="script.js?v=7.0"></script>
+<script src="game.js?v=7.0"></script>
 </body>
 </html>
