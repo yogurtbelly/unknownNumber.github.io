@@ -592,7 +592,7 @@
     messages: them('the table?', 'ok. hold on. the cafe is closed but the window is still lit')
       .concat([photo('cafe', 'window seat. same as always')])
       .concat(them(
-        'i leave her chair out. three years now',
+        'i leave your chair out. three years now',
         'look at it properly. tell me it looks the same to you'
       )),
     choices: [
@@ -606,10 +606,10 @@
 
   STORY.scarf_look = {
     messages: them(
-      'that is hers. green. she wore it every day from october to march',
-      'she left it on the chair',
-      'lia never goes anywhere without that scarf',
-      'i told myself that meant she was coming back'
+      '...whose?',
+      'that is yours. green. you wore it every day from october to march',
+      'you left it on the chair. lia never goes anywhere without that scarf',
+      'why are you asking whose it is'
     ),
     gives: ['scarf'],
     choices: [ ans('look at the photo again.', 'table_photo', { loop: true }) ]
@@ -618,7 +618,7 @@
   STORY.cups_look = {
     messages: them(
       '...',
-      'one is mine. one is hers. i order both, every sunday',
+      'one is mine. one is yours. i order both, every sunday',
       'the third one',
       'i do not order the third one',
       'it is already there when i sit down. still warm',
@@ -632,7 +632,7 @@
     messages: them(
       'i never threw it out',
       '14 march. 11:58 pm',
-      'she walked out at 11:20',
+      'you walked out at 11:20',
       'so i paid at 11:58',
       'the waitress told me a woman sat with me for almost forty minutes',
       'i was alone. i swear i was alone'
@@ -676,10 +676,14 @@
   STORY.confront = {
     messages: them(
       '...',
+      'wait',
+      'you did not know about that night. you did not remember the table',
+      'you are not lia, are you',
       'how do you know about a cup',
       'i never said a word about a cup',
       '[dan stopped typing]',
       '[dan is typing]',
+      'it does not matter. you are the only person still listening',
       'mara. lia\'s sister',
       'she comes every sunday at four. leaves the third cup. gone before i look up',
       'she said lia is safe. she said if i followed, lia would run again',
@@ -735,7 +739,9 @@
   STORY.let_go = {
     messages: them(
       'ok',
-      'i do not know why i trusted a stranger with that much',
+      '...',
+      'you are not really her, are you. lia would have pushed until i broke',
+      'it is fine. i do not know why i trusted a stranger with that much',
       'but i feel lighter. a little',
       'i will go home. goodnight'
     ),
@@ -744,12 +750,15 @@
   };
 
   STORY.postcard_back = {
-    messages: them('the back?', 'hold on. i have to take it off the magnet')
-      .concat([photo('postcard_back', 'the back. i never turned it over until tonight')])
+    messages: them('the back?', 'you wrote it, lia. you already know what is on the back')
+      .concat([photo('postcard_back', 'the back. i never even turned it over until tonight')])
       .concat(them(
-        '...there is a postmark',
-        'three years and i never looked',
-        'harlow light. 14 march',
+        '...wait',
+        'if you wrote this, why did you ask me to turn it over',
+        '...',
+        'you are not her, are you',
+        'god. i knew it. i think i knew it ten minutes ago',
+        'there is a postmark. harlow light. 14 march',
         'that is the night she left. she mailed this before she walked out',
         'she planned it. lia planned all of it'
       )),

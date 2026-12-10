@@ -366,7 +366,7 @@ document.addEventListener('click', (e) => {
   // ==========================================
 
   if (hero) {
-    const iris = hero.querySelector('[data-move="iris"]');
+    const irises = hero.querySelectorAll('[data-move="iris"]');
     const trail = document.getElementById('hero-trail');
 
     let targetIrisX = 0;
@@ -387,13 +387,13 @@ document.addEventListener('click', (e) => {
         irisRaf = requestAnimationFrame(tickIris);
       }
 
-      if (iris) {
-        iris.style.transform = 'translate(' + curIrisX.toFixed(2) + 'px, ' + curIrisY.toFixed(2) + 'px)';
-      }
+      irises.forEach((el) => {
+        el.style.transform = 'translate(' + curIrisX.toFixed(2) + 'px, ' + curIrisY.toFixed(2) + 'px)';
+      });
     }
 
     function kickIris() {
-      if (iris && !irisRaf) {
+      if (irises.length && !irisRaf) {
         irisRaf = requestAnimationFrame(tickIris);
       }
     }
@@ -461,8 +461,8 @@ document.addEventListener('click', (e) => {
       const eCy = eRect.top + eRect.height / 2;
       const nx = clamp((e.clientX - eCx) / (heroRect.width * 0.4), -1, 1);
       const ny = clamp((e.clientY - eCy) / (heroRect.height * 0.4), -1, 1);
-      targetIrisX = nx * 4;
-      targetIrisY = ny * 2;
+      targetIrisX = nx * 2.2;
+      targetIrisY = ny * 1.1;
       kickIris();
 
       // Trail spawning (only while hero is visible)

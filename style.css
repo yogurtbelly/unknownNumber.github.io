@@ -2117,9 +2117,9 @@ body.game-open {
 ========================================== */
 
 .game-frame {
-  width: min(780px, calc(100vw - 32px));
-  height: min(515px, calc(100vh - 120px));
-  max-height: 560px;
+  width: min(1040px, calc(100vw - 36px));
+  height: min(720px, calc(100vh - 96px));
+  max-height: none;
 
   display: flex;
   flex-direction: column;
@@ -2141,8 +2141,8 @@ body.game-open {
 }
 
 .game-frame.is-maximized {
-  width: min(1060px, calc(100vw - 28px));
-  height: min(720px, calc(100vh - 80px));
+  width: min(1320px, calc(100vw - 24px));
+  height: calc(100vh - 64px);
   max-height: none;
 }
 
@@ -2355,8 +2355,8 @@ body.game-open {
 }
 
 .game-chat-header {
-  height: 50px;
-  padding: 0 16px;
+  height: 56px;
+  padding: 0 20px;
 
   display: flex;
   align-items: center;
@@ -2377,7 +2377,7 @@ body.game-open {
 
 .game-chat-name {
   font-family: var(--body);
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -2390,11 +2390,11 @@ body.game-open {
 .game-log {
   flex: 1;
   overflow-y: auto;
-  padding: 18px 16px;
+  padding: 22px 24px;
 
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 11px;
 }
 
 
@@ -2403,13 +2403,13 @@ body.game-open {
 ========================================== */
 
 .game-bubble {
-  max-width: 72%;
-  padding: 9px 13px;
+  max-width: 78%;
+  padding: 12px 16px;
   border-radius: 0;
 
   font-family: var(--body);
-  font-size: 13.5px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.55;
 
   animation: bubble-in 0.25s ease both;
 }
@@ -2418,7 +2418,7 @@ body.game-open {
   align-self: flex-start;
   background: var(--ash-mist);
   color: var(--ink);
-  border: none;
+  border: 1px solid rgba(35, 40, 28, 0.15);
 }
 
 .game-bubble--out {
@@ -2486,11 +2486,14 @@ body.game-open {
 ========================================== */
 
 .game-choices {
-  padding: 0 16px 14px;
+  padding: 12px 24px 18px;
+  max-height: 42%;
+  overflow-y: auto;
+  border-top: 1px solid rgba(35, 40, 28, 0.12);
 
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 
   opacity: 0;
   transform: translateY(8px);
@@ -2507,11 +2510,12 @@ body.game-open {
 
 .game-choice {
   width: 100%;
-  padding: 9px 14px;
+  padding: 11px 16px;
   border-radius: 0;
 
   font-family: var(--body);
-  font-size: 13.5px;
+  font-size: 15px;
+  line-height: 1.4;
   text-align: left;
 
   color: var(--ivory);
@@ -4372,7 +4376,7 @@ body.game-open {
 }
 
 .game-choice-hint {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-style: italic;
 }
 
@@ -4891,7 +4895,7 @@ body.game-open {
   flex-direction: column;
   gap: 6px;
   padding: 6px 6px 8px;
-  width: min(300px, 78%);
+  width: min(360px, 80%);
   background: #fffae9;
   border: 2px solid var(--dark-brown-red);
   transform: rotate(-1deg);
@@ -5310,4 +5314,95 @@ body.game-open {
   .hero-trail {
     display: none;
   }
+}
+
+
+/* ==========================================
+   CRT RGB FRINGING (CROSS-BROWSER 3D FRINGE)
+========================================== */
+
+/* Hero & light-surface headings */
+.hero h1 {
+  text-shadow:
+    -1.4px 0 rgba(0, 210, 255, 0.55),
+    1.4px 0 rgba(255, 35, 60, 0.55);
+}
+
+/* Smaller light-surface text & nav */
+.hero-caption,
+.hero-scroll-cue,
+.nav-brand,
+.nav-links a {
+  text-shadow:
+    -1px 0 rgba(0, 210, 255, 0.45),
+    1px 0 rgba(255, 35, 60, 0.45);
+}
+
+/* Hero & light-surface pixel emblems / icons */
+.hero-emblem-half svg,
+.hero-inline-icon,
+.nav-brand-logo {
+  filter:
+    drop-shadow(-1.5px 0 0 rgba(0, 210, 255, 0.52))
+    drop-shadow(1.5px 0 0 rgba(255, 35, 60, 0.52));
+}
+
+/* Inline photo chip & cursor trail cards */
+.hero-inline-photo {
+  box-shadow:
+    -1.5px 0 0 rgba(0, 210, 255, 0.5),
+    1.5px 0 0 rgba(255, 35, 60, 0.5),
+    2px 2px 0 rgba(35, 40, 28, 0.22);
+}
+
+.hero-trail-card {
+  box-shadow:
+    -1.5px 0 0 rgba(0, 210, 255, 0.5),
+    1.5px 0 0 rgba(255, 35, 60, 0.5),
+    0 12px 28px rgba(22, 27, 16, 0.28);
+}
+
+/* Dark-surface headings & display text */
+.about-inner p,
+.updates-title,
+.update-name,
+.doc-title,
+.doc-h2,
+.doc-card h3,
+.game-titlebar-title {
+  text-shadow:
+    -1.2px 0 rgba(255, 45, 70, 0.55),
+    1.2px 0 rgba(0, 225, 255, 0.55);
+}
+
+/* Smaller dark-surface UI text */
+.about-bottom-left,
+.footer-bar {
+  text-shadow:
+    -0.9px 0 rgba(255, 45, 70, 0.45),
+    0.9px 0 rgba(0, 225, 255, 0.45);
+}
+
+/* Mail envelope, square logos, badges, photos, loader */
+.mail-art {
+  filter:
+    drop-shadow(-1.5px 0 0 rgba(0, 225, 255, 0.48))
+    drop-shadow(1.5px 0 0 rgba(255, 45, 70, 0.48))
+    drop-shadow(5px 6px 0 rgba(0, 0, 0, 0.35));
+}
+
+.about-logo {
+  filter:
+    drop-shadow(-1.4px 0 0 rgba(0, 210, 255, 0.48))
+    drop-shadow(1.4px 0 0 rgba(255, 35, 60, 0.48))
+    drop-shadow(3px 3px 0 rgba(29, 35, 23, 0.18));
+}
+
+.nav-logo,
+.badge-svg,
+.photo-svg,
+.loader-logo svg {
+  filter:
+    drop-shadow(-1.2px 0 0 rgba(255, 45, 70, 0.48))
+    drop-shadow(1.2px 0 0 rgba(0, 225, 255, 0.48));
 }
